@@ -1,0 +1,11 @@
+# Este repositório é editado no Windows e usado no Linux.
+# Sem isto, o Windows commita CRLF e o bash no Ubuntu quebra com
+#   /usr/bin/env^M: bad interpreter
+# Força LF no repositório para tudo que é texto.
+
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.md   text eol=lf
+gitconfig        text eol=lf
+gitignore_global text eol=lf

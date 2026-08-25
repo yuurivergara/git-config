@@ -1,0 +1,39 @@
+# ~/.gitignore_global
+# Lixo de ambiente local que NUNCA deve virar PR na empresa.
+# Regra de ouro: o que é do seu setup vai aqui; o que é do projeto vai no
+# .gitignore do repo (e isso se discute com o time, não se decide sozinho).
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.\#*
+\#*\#
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+.directory
+.Trash-*
+
+# Ambientes e segredos locais
+.env.local
+.envrc
+.direnv/
+*.pem
+*.key
+
+# Ferramentas
+.python-version
+.node-version
+.tool-versions
+__pycache__/
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+node_modules/

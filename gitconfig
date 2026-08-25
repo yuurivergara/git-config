@@ -1,0 +1,129 @@
+##############################################################################
+#  ~/.gitconfig  —  configuração base (Ubuntu, máquina da empresa)
+#  Yuri Vergara
+#
+#  COMO USAR:
+#    1. Copie este arquivo para ~/.gitconfig
+#    2. Preencha os campos marcados com  <<< PREENCHER >>>
+#    3. Valide com:  git config --list --show-origin
+#
+#  Máquina corporativa: identidade corporativa e só. Nada de e-mail pessoal,
+#  chave SSH pessoal ou conta pessoal logada aqui.
+##############################################################################
+
+[user]
+	name  = Yuri Vergara                        # <<< CONFERIR: use o nome como
+	                                            #     aparece no diretório da empresa
+	email = SEU.EMAIL@EMPRESA.COM               # <<< PREENCHER
+	# signingkey = ~/.ssh/id_ed25519.pub        # só se for assinar commits
+
+[init]
+	defaultBranch = main
+
+[core]
+	editor      = nano                          # ou: vim  /  code --wait
+	autocrlf    = input                         # correto para Linux/macOS
+	pager       = less -FRX
+	excludesfile = ~/.gitignore_global
+	whitespace  = trailing-space,space-before-tab
+
+[pull]
+	# Evita merge commits de "sincronização" poluindo o histórico.
+	# CONFIRMAR COM O TIME: se eles usam merge, troque para  rebase = false
+	rebase = true
+
+[push]
+	default        = simple
+	autoSetupRemote = true                      # 'git push' sem -u no branch novo
+	followTags     = true
+
+[fetch]
+	prune     = true                            # limpa branches remotos deletados
+	pruneTags = true
+
+[rebase]
+	autoStash  = true
+	autoSquash = true
+	updateRefs = true
+
+[merge]
+	conflictstyle = zdiff3                      # mostra a base comum no conflito
+
+[diff]
+	algorithm  = histogram
+	colorMoved = default
+	mnemonicPrefix = true
+	renames    = true
+
+[rerere]
+	enabled    = true                           # lembra resoluções de conflito
+	autoupdate = true
+
+[branch]
+	sort = -committerdate                       # branches recentes primeiro
+
+[tag]
+	sort = version:refname
+
+[column]
+	ui = auto
+
+[commit]
+	verbose = true                              # mostra o diff ao escrever a msg
+	# template = ~/.gitmessage                  # se o time tiver padrão de commit
+
+[status]
+	showUntrackedFiles = all
+	submoduleSummary   = true
+
+[help]
+	autocorrect = prompt
+
+[color]
+	ui = auto
+
+[credential]
+	helper = cache --timeout=3600
+	# Se instalar o GitHub CLI:  gh auth login  já configura o helper sozinho.
+
+##############################################################################
+#  ASSINATURA DE COMMITS (SSH)
+#  Muitas empresas exigem commits "Verified". Descomente depois de subir a
+#  chave pública no GitHub/GitLab como *Signing Key* (não só como Auth Key).
+##############################################################################
+# [gpg]
+# 	format = ssh
+# [gpg "ssh"]
+# 	allowedSignersFile = ~/.ssh/allowed_signers
+# [commit]
+# 	gpgsign = true
+# [tag]
+# 	gpgsign = true
+#  (lembre de descomentar também o user.signingkey lá em cima)
+
+##############################################################################
+#  URL DA ORG
+#  Força SSH mesmo quando te passarem a URL HTTPS. Troque MINHA-ORG e o host.
+##############################################################################
+# [url "git@github.com:MINHA-ORG/"]
+# 	insteadOf = https://github.com/MINHA-ORG/
+
+##############################################################################
+#  ALIASES  —  poucos e úteis, sem inventar dialeto próprio
+##############################################################################
+[alias]
+	st   = status -sb
+	co   = checkout
+	sw   = switch
+	br   = branch
+	cm   = commit -m
+	ca   = commit --amend --no-edit
+	unstage = restore --staged
+	last = log -1 HEAD --stat
+	lg   = log --graph --abbrev-commit --decorate --date=relative --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(auto)%d%C(reset)'
+	wip  = !git add -A && git commit -m \"wip: em progresso\"
+	undo = reset --soft HEAD~1
+	sync = !git fetch --all --prune && git pull --rebase
+	brs  = branch --sort=-committerdate --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) - %(contents:subject) (%(committerdate:relative))'
+	# Quem mexeu neste arquivo por último (útil para achar reviewer):
+	who  = shortlog -sne --
